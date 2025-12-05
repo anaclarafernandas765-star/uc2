@@ -1,0 +1,428 @@
+/*Atribuindo valores que serão reutilizados*/
+:root {
+    --cor-de-fundo: #D9D9D9;
+    /*Definindo cor de fundo*/
+    --cor-de-letra: #fff;
+    /*Definindo cor de letra*/
+}
+
+h1 {
+    color: #000000;
+    /* Define a cor de fundo de um texto */
+    font-size: 2em;
+    /* Define o tamanho do texto */
+}
+
+/*Define como os elementos vão se comportar em telas com o tamanho menor*/
+@media (max-width: 600px) {
+
+    /*Precisa especificar esse tela em pixels */
+    h1 {
+        font-size: 1.5em;
+    }
+
+    button {
+        width: 100%;
+        border-radius: 0px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+
+    /*Precisa especificar esse tela em pixels */
+    h1 {
+        font-size: 1.75em;
+    }
+
+    button {
+        width: 100%;
+        border-radius: 0px;
+        margin-bottom: 10px;
+    }
+}
+
+
+/*Estou atribuindo a todos os elementos essa propriedade*/
+* {
+    margin: 0;
+    /*Espaço interno*/
+    padding: 0;
+    /*Espaço externo*/
+    /*Cor das letras do html*/
+}
+
+body {
+    padding-top: 128px;
+    background-color: var(--cor-de-fundo);
+    /* Define a cor de fundo de uma caixa */
+    display: flex;
+    /*Definindo flexibilidade no corpo*/
+    flex-direction: column;
+    /*Organiza os elementos da caixa em coluna */
+    justify-content: center;
+    /* Centraliza os elementos na horizontal */
+    align-items: center;
+    /* Centraliza os elementos na vertical */
+    padding-left: 16px;
+    /*Espaço externo a esquerda*/
+    padding-right: 16px;
+    /*Espaço externo a direita*/
+}
+.carrossel{
+    width: 100%;
+    height: 384px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    color: var(--cor-de-letra);
+}
+.imagem-fundo{
+    background-image: url("./Image\ \(5\).jpg");
+    background-repeat: cover;
+    background-position: 50%; /*Quanto o tamanho original da imagem fica visivel*/
+    opacity: 25%; /*Transparencia dos elementos dentro da caixa*/
+    position: absolute; /* Pega as propriedades do fundo do pai*/
+    width: 100%;
+    height: 384px;
+}
+.seta{
+    background-color: transparent;
+    z-index: 5;
+}
+.esquerda{
+    transform: rotate(180deg);
+}
+.seta:hover{
+    background-color: #19192b;
+}
+/*Familia de elementos, onde será usada a classe*/
+.controle {
+    padding-top: 16px;
+    /*Espaço externo a cima*/
+    padding-bottom: 16px;
+    /*Espaço externo a baixo*/
+    background-color: var(--cor-de-letra);
+    color: var(--cor-de-fundo);
+    border-radius: 15px;
+    /*Borda radiana ou circular*/
+    width: 100%;
+    /* Tamanho do elemento em relação a largura */
+}
+
+/*Definindo um espaço entre os descendentes*/
+.controle>* {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/*Reaplicando herança aos filhos em especifico */
+.controle>form div {
+    width: 100%;
+}
+
+/*Aplicando estilo nos elementos citados abaixo*/
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding-top: 8px;
+    padding-left: 4px;
+    padding-bottom: 8px;
+    border: 1px solid #ccc;
+    /*Aplicando uma borda com um estilo especifico */
+    border-radius: 4px;
+}
+
+textarea {
+    resize: none;
+    /*Desabilita a edição do tamanho do campo textarea*/
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+button {
+    background-color: #667580;
+    color: var(--cor-de-letra);
+    padding: 8px 8px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1abc9c;
+}
+
+.contendo {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    /*Informo que a caixa será dividida em linha*/
+    flex-wrap: wrap;
+    /*Se o elemento não encaixar, va para linha de baixo*/
+    border-radius: 4px;
+    max-width: 1088px;
+    /*O tamanho maximo que esse elemento pode ter*/
+}
+
+.card {
+    width: 256px;
+    margin: 4px 8px 4px 8px;
+    background-color: var(--cor-de-letra);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.card>a {
+    width: 80%;
+    text-decoration: none;
+    text-align: center;
+    color: var(--cor-de-letra);
+    padding: 8px 0px 8px 0px;
+    background-color:#3F858C;
+    border-radius: 16px;
+}
+
+.card>a:hover {
+    background-color: #1abc9c;
+}
+
+header {
+    width: 100%;
+    height: 64px;
+    /* Fixa o no cabeçalho no topo da tela */
+    position: fixed;
+    /* Informe em qual posição ficará fixa*/
+    /* Em cima*/
+    top: 0px;
+    /*Esquerda*/
+    left: 0px;
+    /*Direita*/
+    right: 0px;
+    /*Vou garantir que o cabeçalho está acima dos demais elementos da pag*/
+    z-index: 1000;
+}
+
+.navegação {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    color: white;
+    /* Posição relativa ao pai(header), principal quando ocultar o menu*/
+    position: relative;
+    background-color: #5a868a;
+}
+
+/*Estiliza os elementos a dentro de nav-desktop*/
+.nav-desktop a {
+    color: white;
+    text-decoration: none;
+    margin: 0px 10px;
+    font-size: 16px;
+}
+
+.nav-desktop a:hover {
+    color: #C4EEF2;
+}
+
+.pesquisa {
+    display: flex;
+    align-items: center;
+    background-color: var(--cor-de-letra);
+    width: 192px;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+}
+
+.pesquisa input {
+    width: 100;
+    padding: 4px;
+    border: none;
+    border-radius: 16px;
+}
+
+.pesquisa button {
+    background-color: var(--cor-de-letra);
+    border: none;
+    border-radius: 16px;
+}
+
+.pesquisa button:hover {
+    background-color: #ccc;
+}
+
+.menu-escondido,
+.menu {
+    /*Esconder o checkbox e o menu*/
+    display: none;
+}
+
+.linha {
+    /*Faz com que cada linha ocupe seu proprio espaço*/
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: var(--cor-de-letra);
+    border-radius: 4px;
+    /*Anima todas as propriedades que mudam em 0.3s*/
+    transition: all 0.3s ease-in-out;
+}
+
+.menu {
+    max-height: 0;
+    /*Esconde o conteúdo que transborda quando o menu está fechado */
+    overflow: hidden;
+    /*Anima a abertura/fechamento do menu */
+    transition: max-height 0.4s ease-in-out;
+    list-style: none;
+    /*Posiciona o menu em relação ao seu ancestral mais proximo (.navegação)*/
+    position: absolute;
+    /*Posiciona o menu lateral abaixo do cabeçalho*/
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-de-fundo);
+    /*Posição em relação ao demais elementos (-1 a atrás, 1000 a frente)*/
+    z-index: 1000;
+}
+
+.menu li {
+    text-align: center;
+}
+
+.menu li a {
+    color: var(--cor-de-letra);
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    padding: 16px;
+}
+
+.menu li a:hover {
+    color: #C4EEF2;
+}
+
+/*Quando o usuario tocar no menu, vai estilizar (dar peso) ao seu irmão (menu)*/
+.menu-escondido:checked~.menu {
+    max-height: 500px;
+    padding: 8px 0;
+}
+
+.menu-escondido:checked~.hamburguer .linha1 {
+    /*Transformando as linhas para um X*/
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-escondido:checked~.hamburguer .linha2 {
+    /*Torna o elemento invisivel*/
+    opacity: 0;
+}
+
+.menu-escondido:checked~.hamburguer .linha3 {
+    /*Transformando as linhas para um X*/
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+@media (max-width: 800px) {
+    .seta{
+        width: auto;
+    }
+    .seta:hover{
+        background-color: #111116;
+    }
+    .card {
+        width: 100%;
+        margin: 4px 8px 4px 8px;
+        background-color: var(--cor-de-letra);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-bottom: 8px;
+    }
+    .nav-desktop, .usuario {
+        /*Removendo o peso dos elementos*/
+        display: none;
+    }
+    .menu{
+        display: block;
+    }
+    .hamburguer{
+        /*Mostra o cursor de mão*/
+        cursor: pointer;
+        /*Adiciona um espaçamento de 8px*/
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 32px;
+        height: 32px;
+    }
+    .hamburguer:hover .linha{
+        background-color: #C4EEF2;
+    }
+
+
+}
+.rodape {
+
+  background-color:#3F858C;
+
+  color: #fff;
+
+  padding: 30px;
+
+  text-align: center;
+
+  clear: both;
+
+}
+
+.rodape ul {
+
+  list-style: none;
+
+  margin: 0;
+
+  padding: 0;
+
+}
+
+.rodape li {
+
+  display: inline-block;
+
+  margin-right: 500px;
+
+}
+
+.rodape a {
+
+  color: #fff;
+
+  text-decoration: none;
+
+}
+
+.rodape a:hover {
+
+  color: #bb2020;
+
+}
+ 
